@@ -1,0 +1,3 @@
+project_id = "your-project-id"
+image      = "europe-west1-docker.pkg.dev/your-project-id/undertow/server:v1"
+invokers   = ["user:you@example.com"]

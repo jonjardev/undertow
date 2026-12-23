@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Undertow</title>
+<link rel="icon" href="/icon.svg">
+<link rel="stylesheet" href="/style.css">
+<script src="/lib/hls.light.min.js" defer></script>
+<script src="/app.js" type="module"></script>
+</head>
+<body>
+<header class="top">
+  <h1><img src="/icon.svg" alt="" width="28" height="28">Undertow</h1>
+  <button id="open-upload" class="primary">Upload track</button>
+</header>
+
+<main>
+  <ol id="feed" aria-label="Tracks"></ol>
+  <p id="feed-note" role="status"></p>
+  <button id="more" hidden>Load more</button>
+</main>
+
+<section id="player" aria-label="Player" hidden>
+  <div id="details" hidden>
+    <div id="segments" role="img" aria-label="Segments loaded so far, by bitrate"></div>
+    <p class="legend"><span class="q0">64 kbps</span><span class="q1">128 kbps</span><span class="q2">256 kbps</span><span class="note">Each block is one audio segment, filled in when it is buffered</span></p>
+    <dl id="stats"></dl>
+  </div>
+  <div class="bar">
+    <button id="prev" class="icon" aria-label="Previous track"></button>
+    <button id="toggle" class="icon main" aria-label="Play"></button>
+    <button id="next" class="icon" aria-label="Next track"></button>
+    <div class="now"><strong id="now-title"></strong><span id="now-artist"></span></div>
+    <span id="elapsed" class="time">0:00</span>
+    <input id="seek" type="range" min="0" max="1000" value="0" aria-label="Position in track">
+    <span id="total" class="time">0:00</span>
+    <label class="vol">Volume <input id="volume" type="range" min="0" max="100" value="80"></label>
+    <label class="quality">Quality <select id="quality"></select></label>
+    <button id="show-details" aria-expanded="false" aria-controls="details">Stream details</button>
+  </div>
+  <p id="player-note" role="alert" hidden></p>
+</section>
+
+<dialog id="upload" aria-labelledby="upload-h">
+  <form>
+    <h2 id="upload-h">Upload track</h2>
+    <label>Audio file <input name="file" type="file" accept="audio/*,.flac,.wav,.aiff,.m4a,.ogg" required></label>
+    <label>Title <input name="title" maxlength="120" required></label>
+    <label>Artist <input name="artist" maxlength="80" required></label>
+    <progress max="1" value="0" hidden></progress>
+    <p class="error" role="alert"></p>
+    <div class="actions"><button type="button" value="cancel">Cancel</button><button class="primary">Upload</button></div>
+  </form>
+</dialog>
+</body>
+</html>

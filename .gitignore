@@ -1,0 +1,7 @@
+data/
+data-*/
+bin/
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
